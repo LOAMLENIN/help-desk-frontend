@@ -1,0 +1,98 @@
+<section class="contenedor-lista">
+
+  <div class="encabezado-lista">
+    <div>
+      <h1>Listado de tickets</h1>
+      <p>Incidencias registradas en el sistema Help Desk.</p>
+    </div>
+
+    <button type="button" (click)="cargarTickets()">
+      Actualizar
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="mensaje informacion">
+      Cargando tickets...
+    </div>
+  }
+
+  @if (mensajeError()) {
+    <div class="mensaje error">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  @if (!cargando() && !mensajeError()) {
+
+    @if (tickets().length === 0) {
+      <div class="sin-tickets">
+        <h2>No hay tickets registrados</h2>
+        <p>Registre una nueva incidencia desde la opción “Nuevo ticket”.</p>
+      </div>
+    } @else {
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Categoría</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+              <th>Solicitante</th>
+              <th>Técnico</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (ticket of tickets(); track ticket._id) {
+              <tr>
+                <td>{{ ticket.titulo }}</td>
+                <td>{{ ticket.categoria }}</td>
+
+                <td>
+                  <span
+                    class="etiqueta"
+                    [class.prioridad-alta]="ticket.prioridad === 'Alta'"
+                    [class.prioridad-media]="ticket.prioridad === 'Media'"
+                    [class.prioridad-baja]="ticket.prioridad === 'Baja'"
+                  >
+                    {{ ticket.prioridad }}
+                  </span>
+                </td>
+
+                <td>
+                  <span
+                    class="etiqueta"
+                    [class.estado-abierto]="ticket.estado === 'Abierto'"
+                    [class.estado-proceso]="ticket.estado === 'En proceso'"
+                    [class.estado-cerrado]="ticket.estado === 'Cerrado'"
+                  >
+                    {{ ticket.estado }}
+                  </span>
+                </td>
+
+                <td>{{ ticket.solicitante }}</td>
+                <td>{{ ticket.tecnicoAsignado }}</td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="boton-eliminar"
+                    (click)="eliminarTicket(ticket._id)"
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    }
+  }
+
+</section>

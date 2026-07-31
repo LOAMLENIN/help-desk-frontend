@@ -1,0 +1,125 @@
+<section class="contenedor-formulario">
+
+  <div class="encabezado-formulario">
+    <h1>Registrar nuevo ticket</h1>
+
+    <p>
+      Complete la información de la incidencia para enviarla al área de soporte.
+    </p>
+  </div>
+
+  @if (mensajeError()) {
+    <div class="mensaje-error">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  <form
+    class="formulario-ticket"
+    (ngSubmit)="guardarTicket()"
+  >
+
+    <div class="grupo-formulario">
+      <label for="titulo">Título de la incidencia</label>
+
+      <input
+        id="titulo"
+        name="titulo"
+        type="text"
+        [(ngModel)]="ticket.titulo"
+        placeholder="Ejemplo: La computadora no enciende"
+        required
+      >
+    </div>
+
+    <div class="grupo-formulario">
+      <label for="descripcion">Descripción</label>
+
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        [(ngModel)]="ticket.descripcion"
+        placeholder="Explique detalladamente el problema"
+        rows="5"
+        required
+      ></textarea>
+    </div>
+
+    <div class="fila-formulario">
+
+      <div class="grupo-formulario">
+        <label for="categoria">Categoría</label>
+
+        <select
+          id="categoria"
+          name="categoria"
+          [(ngModel)]="ticket.categoria"
+        >
+          <option value="Hardware">Hardware</option>
+          <option value="Software">Software</option>
+          <option value="Red">Red</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="grupo-formulario">
+        <label for="prioridad">Prioridad</label>
+
+        <select
+        id="prioridad"
+        name="prioridad"
+        [(ngModel)]="ticket.prioridad"
+        >
+        <option value="Baja">Baja</option>
+        <option value="Media">Media</option>
+        <option value="Alta">Alta</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="fila-formulario">
+
+      <div class="grupo-formulario">
+        <label for="solicitante">Solicitante</label>
+
+        <input
+          id="solicitante"
+          name="solicitante"
+          type="text"
+          [(ngModel)]="ticket.solicitante"
+          placeholder="Nombre de quien reporta"
+          required
+        >
+      </div>
+
+      <div class="grupo-formulario">
+        <label for="tecnicoAsignado">Técnico asignado</label>
+
+        <input
+          id="tecnicoAsignado"
+          name="tecnicoAsignado"
+          type="text"
+          [(ngModel)]="ticket.tecnicoAsignado"
+          placeholder="Sin asignar"
+        >
+      </div>
+
+    </div>
+
+    <div class="acciones-formulario">
+      <button
+        type="submit"
+        [disabled]="guardando()"
+      >
+        @if (guardando()) {
+          Guardando...
+        } @else {
+          Guardar ticket
+        }
+      </button>
+    </div>
+
+  </form>
+
+</section>

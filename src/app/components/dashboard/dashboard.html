@@ -1,0 +1,63 @@
+<section class="dashboard">
+
+  <div class="encabezado">
+    <h1>Sistema Help Desk</h1>
+
+    <p>
+      Gestión de incidencias de hardware, software y redes.
+    </p>
+  </div>
+
+  @if (cargando()) {
+    <div class="mensaje cargando">
+      Cargando información de los tickets...
+    </div>
+  }
+
+  @if (mensajeError()) {
+    <div class="mensaje error">
+      <p>{{ mensajeError() }}</p>
+
+      <button type="button" (click)="cargarTickets()">
+        Intentar nuevamente
+      </button>
+    </div>
+  }
+
+  @if (!cargando() && !mensajeError()) {
+    <div class="cards">
+
+      <article class="card azul">
+        <h2>{{ totalTickets() }}</h2>
+        <span>Total de tickets</span>
+      </article>
+
+      <article class="card verde">
+        <h2>{{ ticketsAbiertos() }}</h2>
+        <span>Abiertos</span>
+      </article>
+
+      <article class="card naranja">
+        <h2>{{ ticketsEnProceso() }}</h2>
+        <span>En proceso</span>
+      </article>
+
+      <article class="card rojo">
+        <h2>{{ ticketsCerrados() }}</h2>
+        <span>Cerrados</span>
+      </article>
+
+    </div>
+
+    @if (totalTickets() === 0) {
+      <div class="sin-tickets">
+        <h2>No hay tickets registrados</h2>
+
+        <p>
+          Utilice la opción “Nuevo ticket” para registrar la primera incidencia.
+        </p>
+      </div>
+    }
+  }
+
+</section>

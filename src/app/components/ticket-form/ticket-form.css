@@ -1,0 +1,117 @@
+.contenedor-formulario {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.encabezado-formulario {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.encabezado-formulario h1 {
+  color: #123a63;
+  margin-bottom: 10px;
+}
+
+.encabezado-formulario p {
+  color: #555;
+}
+
+.formulario-ticket {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.fila-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grupo-formulario {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.grupo-formulario label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #123a63;
+}
+
+.grupo-formulario input,
+.grupo-formulario textarea,
+.grupo-formulario select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario textarea:focus,
+.grupo-formulario select:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13,110,253,.25);
+}
+
+.grupo-formulario textarea {
+  resize: vertical;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.acciones-formulario button {
+  background-color: #198754;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.acciones-formulario button:hover {
+  background-color: #157347;
+}
+
+.acciones-formulario button:disabled {
+  background-color: #8dc5a1;
+  cursor: not-allowed;
+}
+
+.mensaje-error {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .fila-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-formulario {
+    justify-content: center;
+  }
+
+  .acciones-formulario button {
+    width: 100%;
+  }
+}
