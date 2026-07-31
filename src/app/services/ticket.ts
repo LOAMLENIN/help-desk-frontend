@@ -16,7 +16,8 @@ export class TicketService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/api/tickets';
+  private apiUrl = 'private apiUrl =
+  'https://help-desk-backend-7yz8.onrender.com/api/tickets';
 
   obtenerTickets(): Observable<RespuestaTickets> {
     return this.http.get<RespuestaTickets>(
